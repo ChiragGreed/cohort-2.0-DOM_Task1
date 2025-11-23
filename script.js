@@ -1,43 +1,55 @@
-let card = document.querySelector("#card");
-let button = document.querySelector("button");
-let symbol = document.querySelectorAll(".card_name");
-let main_symbol = document.querySelector("#card_face_cont");
-let main = document.querySelector("main");
-let card_name = document.querySelector("#card_name");
+let body = document.querySelector("body");
+let piano = document.querySelector("#piano");
+let arr = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p', 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l', 'z', 'x', 'c', 'v', 'b', 'n', 'm'];
+let acc = "";
+arr.forEach(function (ele, i) {
+    acc += `<div data-type="${i}" class="key"><p>${ele}</p></div>`;
+})
+piano.innerHTML = acc;
 
-let deck = [
-    {
-        color: "crimson",
-        symbol: "icons/spade.png",
-        bgcolor: "rgb(10, 14, 26)",
-        card_name: "Spade"
-    },
-    {
-        color: "#D4B6A6",
-        symbol: "icons/diamond.png",
-        bgcolor: "#680809",
-        card_name: "Diamond"
-    },
-    {
-        color: "#3085a6ff",
-        symbol: "icons/poker.png",
-        bgcolor: "#302e2eff",
-        card_name: "Club"
-    },
-    {
-        color: "#a42fc4ff",
-        symbol: "icons/heart.png",
-        bgcolor: "#46393aff",
-        card_name: "Heart"
+let audios = {
+    0: "audio/A0.mp3",
+    1: "audio/A1.mp3",
+    2: "audio/A2.mp3",
+    3: "audio/A3.mp3",
+    4: "audio/A4.mp3",
+    5: "audio/A5.mp3",
+    6: "audio/A6.mp3",
+    7: "audio/A7.mp3",
+    8: "audio/C1.mp3",
+    9: "audio/C2.mp3",
+    q: "audio/C3.mp3",
+    w: "audio/C4.mp3",
+    e: "audio/C5.mp3",
+    r: "audio/C6.mp3",
+    t: "audio/C7.mp3",
+    y: "audio/C8.mp3",
+    u: "audio/Ds1.mp3",
+    i: "audio/Ds2.mp3",
+    o: "audio/Ds3.mp3",
+    p: "audio/Ds4.mp3",
+    a: "audio/Ds5.mp3",
+    s: "audio/Ds6.mp3",
+    d: "audio/Ds7.mp3",
+    f: "audio/Fs1.mp3",
+    g: "audio/Fs2.mp3",
+    h: "audio/Fs3.mp3",
+    j: "audio/Fs4.mp3",
+    k: "audio/Fs5.mp3",
+    l: "audio/Fs6.mp3",
+    z: "audio/Fs7.mp3",
+    x: "audio/30.mp3",
+    c: "audio/31.mp3",
+    v: "audio/32.mp3",
+    b: "audio/33.mp3",
+    n: "audio/34.mp3",
+    m: "audio/35.mp3",
+}
+
+body.addEventListener("keydown", (dets) => {
+    if (!audios[dets.key]) { }
+    else {
+        let note = new Audio(`${audios[dets.key]}`);
+        note.play();
     }
-]
-
-button.addEventListener("click", () => {
-    let i = Math.floor(Math.random() * deck.length);
-    card.style.backgroundColor = deck[i].color;
-    symbol[0].innerHTML = `<h1>A</h1><img src="${deck[i].symbol}">`;
-    symbol[1].innerHTML = `<h1>A</h1><img src="${deck[i].symbol}">`;
-    main_symbol.innerHTML = `<img id="card_face" src="${deck[i].symbol}">`;
-    main.style.backgroundColor = deck[i].bgcolor;
-    card_name.innerHTML = deck[i].card_name;
 })

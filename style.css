@@ -1,120 +1,78 @@
 @font-face {
-  font-family: "cards";
-  src: url(./fonts/Vintage\ Halloween\ Free.otf);
+  font-family: font1;
+  src: url(fonts/Sallafi.otf);
 }
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
+
 
 html,
 body {
-  background-color: black;
+  background-color: rgb(255, 255, 255);
   height: 100%;
   width: 100%;
+
 }
 
 main {
   height: 100%;
   width: 100%;
+  background-color: #667181;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 2em;
-  background-color: rgb(60, 60, 60);
 }
 
-#heading {
+#piano_top {
+  height: 15em;
+  width: 80vw;
+  background-color: rgb(16, 16, 16);
+}
+
+#piano_bottom {
+  position: absolute;
+  bottom: 15%;
+  height: 20em;
+  width: 82vw;
+  background-color: rgb(0, 0, 0);
   display: flex;
-  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  align-items: center;
-  gap: 0.3em;
+
+  p {
+    color: gold;
+    font-size: 2em;
+    margin-top: 1em;
+    font-family: font1;
+  }
 }
 
-#heading p {
-  font-size: 1.5em;
-  color: white;
-}
-
-#heading div {
+#piano {
   display: flex;
-  gap: 0.8em;
+  justify-content: center;
+  height: 12em;
+  width: 80vw;
 }
 
-#heading h1 {
-  font-size: 5em;
-  color: white;
-  letter-spacing: 0.1em;
-  text-decoration: underline;
-  filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.288));
-  margin-left: 0.2em;
-}
-
-#card {
-  height: 500px;
-  width: 350px;
+.key {
   position: relative;
-  border: 3px solid rgba(0, 0, 0, 0);
-  border-radius: 1em;
-  background-color: rgba(0, 0, 0, 0);
-  box-shadow: inset 50px -100px 100px rgba(0, 0, 0, 0.393);
+  z-index: 10;
+  border: 1px solid black;
+  border-bottom-left-radius: 0.5em;
+  border-bottom-right-radius: 0.5em;
+  background-color: rgb(255, 255, 255);
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.346);
+  display: flex;
+  width: 100%;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 1em;
+  font-size: 0.8em;
+  font-weight: 600;
 }
-
-#card_names {
-  position: relative;
-  height: 100%;
-  opacity: 0.85;
-}
-#card_names .card_name {
-  position: absolute;
-  left: 5%;
-  top: 2%;
-}
-#card_names .card_name h1 {
-  font-family: "cards";
-  font-weight: 100;
-  font-size: 3em;
-}
-#card_names .card_name img {
-  width: 1.8em;
-  margin: 2px -1.5px;
-}
-#card_names .card_name:nth-child(1) {
-  right: 5%;
-  bottom: 2%;
-  rotate: 180deg;
-}
-
-#card_face {
-  opacity: 0.85;
-  height: 120px;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-#card_texture {
-  position: absolute;
-  top: 0;
-  border-radius: 1em;
-  height: 495px;
-  width: 345px;
-  opacity: 0.2;
-}
-
-button {
-  padding: 1em 1.5em;
-  font-size: 1em;
-  border-radius: 1em;
-  border-style: solid;
-  transition: 0.1s;
-}
-
-button:active {
-  scale: 0.95;
-}/*# sourceMappingURL=style.css.map */
